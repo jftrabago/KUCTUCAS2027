@@ -1,0 +1,403 @@
+/* Minimalist theme for KU-CTU/CAS International Laboratory Workshop */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f6f7f8;
+  --text: #252a30;
+  --muted: #68717b;
+  --accent: #294b63;
+  --border: #e3e7ea;
+  --link: #245a78;
+  --link-hover: #153d56;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: min(100% - 40px, 800px);
+  margin: 36px auto 24px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Avenir", "Avenir Next", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+a.current {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Headings and text */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: none;
+}
+h2 {
+  margin: 48px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+h3 {
+  margin: 32px 0 12px;
+  font-size: 1.2rem;
+}
+p {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  text-align: left;
+}
+ul {
+  width: 100%;
+  margin: 0 0 20px;
+  padding-left: 1.35rem;
+  list-style: disc;
+}
+ul li {
+  margin: 4px 0;
+  padding: 0;
+  text-align: left;
+}
+li a,
+p a {
+  text-decoration: underline;
+  text-decoration-color: #b9cbd5;
+}
+b,
+strong {
+  font-weight: 650;
+}
+i,
+em {
+  font-style: italic;
+}
+sup,
+sub {
+  font-size: 0.8em;
+  line-height: 0;
+}
+sup {
+  vertical-align: super;
+}
+sub {
+  vertical-align: sub;
+}
+
+/* Conference header */
+.banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  margin: 0 auto 24px;
+  background: #f6f7f8;
+}
+/* Light overlay to preserve the banner image.
+   The last number in each rgba() controls transparency (alpha). */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(10, 25, 22, 0.15) 0%,
+    rgba(10, 25, 22, 0.08) 55%,
+    rgba(10, 25, 22, 0.03) 100%
+  );
+}
+.banner > img {
+  display: block;
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+/* Conference title panel */
+.top-left {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 18px;
+  width: min(76%, 640px);
+  height: auto;
+  padding: 18px 22px;
+  background: rgba(20, 35, 30, 0.62);
+  border-left: 4px solid #d9bd72;
+  color: #ffffff;
+}
+.conference-name {
+  margin-bottom: 5px;
+  color: #ffffff;
+  font-size: 2.0rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.title1 {
+  color: #ffffff;
+  text-shadow: none;
+}
+.title2 {
+  margin-left: 0em;
+  color: #f0d995;
+  text-shadow: none;
+}
+.conference-date {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 250;
+  line-height: 1.45;
+}
+.conference-place {
+  margin-top: 4px;
+  color: #e5ebe7;
+  font-size: 1.2rem;
+}
+
+/* Date and venue panel */
+.bottom-right {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 18px;
+  width: auto;
+  height: auto;
+  padding: 10px 15px;
+  background: rgba(20, 35, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: right;
+  text-shadow: none;
+}
+
+/* Navigation */
+table {
+  width: 100%;
+  margin: 16px auto 24px;
+  border-collapse: collapse;
+}
+
+table.navigation {
+  width: 100%;
+  margin: 0 auto 34px;
+  border-bottom: 1px solid var(--border);
+}
+
+td,
+th {
+  text-align: left;
+}
+
+td.navigation {
+  width: 12.5%; 
+  padding: 10px 4px 14px;
+  font-size: clamp(0.8rem, 1.9vw, 0.95rem);
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+td.navigation a {
+  display: block;
+}
+
+/* Eight items on one line — works with one row of eight cells
+   or two rows of four in the markup. */
+@supports (display: contents) {
+  table.navigation {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  table.navigation tbody,
+  table.navigation tr {
+    display: contents;
+  }
+
+  td.navigation {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* Sponsor logos */
+table.sponsors {
+  width: min(100%, 760px);
+  margin: 18px 0 24px;
+}
+td.sponsor {
+  width: 25%;
+  padding: 12px 22px 12px 0;
+  text-align: left;
+  vertical-align: middle;
+}
+td.sponsor img {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  max-height: 84px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Program and schedule tables */
+table.schedule {
+  width: 90%;
+  border-collapse: collapse;
+}
+td.schedule,
+th.schedule {
+  padding: 10px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+th.schedule {
+  background: var(--surface);
+  font-weight: 600;
+}
+td.schedule:first-child,
+th.schedule:first-child {
+  white-space: nowrap;
+}
+tr.break td.schedule {
+  background: var(--surface);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Directions */
+iframe.directions {
+  display: block;
+  width: 60%;
+  height: 200px;
+/*  margin: 20px auto 32px;*/
+  border: 0;
+}
+
+/* Footer */
+footer {
+  margin: 72px auto 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+/* Scrollbar */
+html {
+  scrollbar-color: #b9c4cc var(--surface);
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: #b9c4cc;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  body {
+    width: min(100% - 28px, 960px);
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .banner,
+  .banner > img {
+    min-height: 360px;
+    height: 360px;
+  }
+  .banner > img {
+    object-position: center;
+  }
+  .top-left {
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    padding: 14px 16px;
+  }
+  .conference-name {
+    font-size: 1.8rem;
+  }
+  .conference-date {
+    font-size: 1.0rem;
+  }
+  .conference-place {
+    font-size: 1.0rem;
+  }
+  .bottom-right {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+  h2 {
+    margin-top: 38px;
+    font-size: 1.3rem;
+  }
+  td.navigation {
+    padding: 9px 3px 12px;
+    font-size: 0.84rem;
+    white-space: normal;
+  }
+  table.sponsors,
+  table.sponsors tbody,
+  table.sponsors tr,
+  td.sponsor {
+    display: block;
+    width: 100%;
+  }
+  td.sponsor {
+    padding: 8px 0;
+  }
+  td.sponsor img {
+    max-width: 220px;
+  }
+  table.navigation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
