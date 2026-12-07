@@ -304,9 +304,9 @@ tr.break td.schedule {
 /* Directions */
 iframe.directions {
   display: block;
-  width: 100%;
-  height: 400px;
-  margin: 20px auto 32px;
+  width: 60%;
+  height: 200px;
+/*  margin: 20px auto 32px;*/
   border: 0;
 }
 
