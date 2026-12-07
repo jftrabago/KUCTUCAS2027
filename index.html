@@ -1,433 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>KU-CTU/CAS International Laboratory Workshop</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="assets/main.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins">
-
-<style>
-body,h1,h2,h3,h4,h5 {font-family: "Avenir","Avenir Next";}
-body {font-size:16px; margin:0;}
-.myDesign-half img{margin-bottom:-6px;margin-top:16px;opacity:0.8;cursor:pointer;}
-.myDesign-half img:hover{opacity:1;}
-
-/* Footer Styling */
-.myDesign-banner {
-    width: 100%;
-    height: 350px; /* Example: fixed height */
-    background-image: url('images/winter.png');
-    background-size: cover;       
-    background-position: center;  
-    background-repeat: no-repeat; 
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.myDesign-footer {
-    width: 100%;
-    height: 100px; /* Example: fixed height */
-    background-image: url('images/autumn.png');
-    background-size: cover;       
-    background-position: center;  
-    background-repeat: no-repeat; 
-    position: relative;
-}
-
-/* Overlay to make text more readable */
-.myDesign-banner::before {
-    content: "";
-    position: absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background-color: rgba(0,0,0,0.4); /* semi-transparent black overlay */
-    z-index: 1;
-}
-
-/* Text on banner */
-.myDesign-banner h1 {
-    color: white;
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    margin: 0;
-    font-size: 2.2em;
-}
-</style>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KU-CTU/CAS Workshop — Mathematical Modeling and Simulation: Interfaces, Fluids, and Structures</title>
+  <meta name="description" content="KU-CTU/CAS International Laboratory Workshop.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316302a'/%3E%3Cpath d='M8 40c10-12 18 10 28-2s14-8 20-4' fill='none' stroke='%23d9bd72' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/main.css">
 </head>
-
 <body>
 
-<!-- Sidebar/menu -->
-<nav class="myDesign-sidebar myDesign-myColor myDesign-collapse myDesign-top myDesign-large myDesign-padding" style="z-index:3;width:130px;font-weight:normal;" id="mySidebar"><br>
-  <a href="javascript:void(0)" onclick="myDesign_close()" class="myDesign-button myDesign-hide-large myDesign-display-topleft" style="width:100%;font-size:22px">Close Menu</a>
-  <div class="myDesign-bar-block">
-    <!-- <a href="#" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Home</a>  -->
-    <a href="#about" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">About</a> 
-    <a href="#speakers" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Speakers</a> 
-    <a href="#schedule" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Schedule</a>
-    <a href="#abstracts" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Abstracts</a>
-    <a href="#venue" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Venue</a> 
-    <a href="#organizingcommittee" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Organizers</a> 
-    <a href="#sponsors" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Sponsors</a>
-	<a href="#contact" onclick="myDesign_close()" class="myDesign-bar-item myDesign-button myDesign-hover-white">Contact</a>
-  </div>
-</nav>
-
-<!-- Top menu on small screens -->
-<header class="myDesign-container myDesign-bottom myDesign-hide-large myDesign-myColor myDesign-xlarge myDesign-padding">
-  <a href="javascript:void(0)" class="myDesign-button myDesign-myColor myDesign-margin-right" onclick="myDesign_open()">☰</a>
-  <span><b>KU-CTU/CAS Workshop</b></span>
-</header>
-
-<!-- Overlay effect when opening sidebar on small screens -->
-<div class="myDesign-overlay myDesign-hide-large" onclick="myDesign_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
-
-<!-- Header/Banner -->
-<div class="myDesign-banner">
-  <h1 style="text-align: left; margin-left: 100px; margin-top:20px">
-    <!-- Welcome to the<br> -->
-    <!-- <strong>KU-CTU/CAS International Laboratory Workshop on</strong><br> -->
-    Mathematical Modeling and Simulation:<br>
-    Interfaces, Fluids, and Structures<br>
-    January 20 (Wednesday)<br>
-	WPI Nano Life Science Institute, Kanazawa University, Japan
-  </h1>
-</div>
-
-  
-<!-- !PAGE CONTENT! -->
-<div class="myDesign-main" style="margin-left:200px;margin-right:200px">
-  
-
-  <!-- About Section -->
-  <div class="myDesign-container" id="about" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>About</b></h1>
-<p>
-  The <strong>Kanazawa University–Czech Technical University in Prague/Czech Academy of Sciences (KU-CTU/CAS) International Laboratory Workshop</strong>, entitled
-  <strong>“Mathematical Modeling and Simulation: Interfaces, Fluids, and Structures,”</strong>
-  will be held on January 20, 2027 at Kanazawa University, Japan.
-  The workshop aims to provide a forum for researchers to present and discuss recent developments in mathematical modeling, numerical analysis, and scientific computing, with a particular focus on problems involving interfaces, fluid flows, and structures.
-  Through a series of research presentations, the workshop will encourage the exchange of ideas and promote academic interaction and collaboration among researchers from the participating institutions.
-</p>
-  </div>
-
-  
-  
-
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- Photo grid (modal) -->
-  <!-- <div>
-    <div>
-      <img src="images/comfos2025.jpg" style="width:100%" alt="comfos2025">
+  <!-- Conference header. Replace the img src with your own banner photo (e.g. assets/banner.jpg). -->
+  <div class="banner">
+    <img src="images/winter.png">
+    <div class="top-left"> 
+	  <h1 class="conference-name"><span class="title1">Mathematical Modeling and Simulation:<br></span><span class="title2">Interfaces, Fluids, and Structures</span></h1> 
+	  <div class="conference-date">January 20 (Wednesday), 2027 </div>
+      <div class="conference-place">WPI Nano Life Science Institute, Kanazawa University </div>
     </div>
-  </div> -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  
-  
-  
-  
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- Important Dates -->
-  <!-- <div class="myDesign-container" id="importantdates" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Important Dates</b></h1>
-    <p>To be announced.</p>
-  </div> -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  
-
-
-
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-	<!-- Speakers -->
-	<div class="myDesign-container" id="speakers" style="margin-top:20px">
-	  <h1 class="myDesign-text-myColor"><b>Speakers</b></h1>
-      <p>
-        <table class="myDesign-tableOrganizer">
-          <tr><td colspan="2" align="left"><b>Michal BENEŠ&nbsp;&nbsp;(Czech Technical University in Prague, CZ)</b></td></tr>
-          <tr><td colspan="2" align="left"><b>Giulio GIUSTERI &nbsp;&nbsp;(Università degli Studi di Padova, IT)</b></td></tr>
-          <tr><td colspan="2" align="left"><b>Takashi NAKAZAWA&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-          <tr><td colspan="2" align="left"><b>Hirofumi NOTSU&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-          <tr><td colspan="2" align="left"><b>Julius Fergy RABAGO&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-          <tr><td colspan="2" align="left"><b>Kentaro TAKI&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-        </table>
-      </p> 
-	</div>
-	<!-- ================================================================================= -->
-	<!-- ================================================================================= -->
-	<!-- ================================================================================= --> 
-
-
-
-	<!-- ================================================================================= -->
-	<!-- ================================================================================= -->
-	<!-- ================================================================================= -->
-
-	  <!-- Program -->
-	 <div class="myDesign-container" id="schedule" style="margin-top:20px; font-family: Avenir, sans-serif;">
-	    <h1 class="myDesign-text-myColor"><b>Schedule</b></h1>
-      <table border="1" cellspacing="0" cellpadding="5" style="width:75%; border-collapse: collapse;">
-        <thead>
-          <tr>
-            <th>Time</th>
-            <th>Presentation / Speaker</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>12:50 - 13:10</td>
-            <td><i>Presentation</i><br><u>Michal BENEŠ</u></td>
-          </tr>
-          <tr>
-            <td>13:10 - 13:30</td>
-            <td><i>Presentation</i><br><u>Kentaro TAKI</u></td>
-          </tr>
-          <tr>
-            <td>13:30 - 13:50</td>
-            <td><i>Presentation</i><br><u>Giulio GIUSTERI</u></td>
-          </tr>
-          <tr style="background-color:#f0f0f0;">
-            <td>13:50 - 14:00</td>
-            <td>Break</td>
-          </tr>
-          <tr>
-            <td>14:00 - 14:20</td>
-            <td><i>Presentation</i><br><u>Hirofumi NOTSU</u></td>
-          </tr>
-          <tr>
-            <td>14:20 - 14:40</td>
-            <td><i>Presentation</i><br><u>Julius Fergy RABAGO</u></td>
-          </tr>
-          <tr>
-            <td>14:40 - 15:00</td>
-            <td><i>Presentation</i><br><u>Takashi NAKAZAWA</u></td>
-          </tr>
-        </tbody>
-      </table>
-	  </div>
-
-	<!-- ================================================================================= -->
-	<!-- ================================================================================= -->
-	<!-- ================================================================================= -->
-	
-
-
-
-
- <!-- Print Button -->
- <!-- <br> -->
- <!-- <div style="text-align:left; margin-bottom:15px;">
- 	<button onclick="saveScheduleAsPDF()">Download Program as PDF</button>
- </div> -->
-
-
-
-  
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <div class="myDesign-container" id="abstracts" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Program &#38; Abstracts</b></h1>
-    <p>To be announced.</p>
   </div>
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  
-  
-  
-  
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- Venue -->
-  <div class="myDesign-container" id="venue" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Venue</b></h1>
-    <p>WPI Nano Life Science Institute, Kanazawa University, Japan</p>
-  </div>
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  
-  
- 
- 
 
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- Registration -->
-  <!-- <div class="myDesign-container" id="registration" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Registration</b></h1>
-    <p>To be announced.</p>
-  </div> -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
+  <!-- Navigation -->
+  <table class="navigation">
+    <tr>
+      <td class="navigation"><a href="#about">About</a></td>
+      <td class="navigation"><a href="#speakers">Speakers</a></td>
+      <td class="navigation"><a href="#schedule">Schedule</a></td>
+      <td class="navigation"><a href="#abstracts">Abstracts</a></td>
+      <td class="navigation"><a href="#venue">Date &amp; Venue</a></td>
+      <td class="navigation"><a href="#organizingcommittee">Organizers</a></td>
+      <td class="navigation"><a href="#sponsors">Sponsors</a></td>
+      <td class="navigation"><a href="#contact">Contact</a></td>
+    </tr>
+  </table>
 
-  
-  
-  
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- Organizing Committee-->
-  <div class="myDesign-container" id="organizingcommittee" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Organizers</b></h1>
+  <section id="about">
+    <h2>About</h2>
     <p>
-      <table class="myDesign-tableOrganizer">
-        <tr><td colspan="2" align="left"><b><a href="https://geraldine.fjfi.cvut.cz/~benes/mb_home.html" target="_blank">Michal BENEŠ</a>&nbsp;&nbsp;(Czech Technical University in Prague, CZ)</b></td></tr>
-        <tr><td colspan="2" align="left"><b><a href="https://sites.google.com/site/masatowebe/" target="_blank">Masato KIMURA</a>&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-        <tr><td colspan="2" align="left"><b><a href="https://scheme.hn/" target="_blank">Hirofumi NOTSU</a>&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-        <tr><td colspan="2" align="left"><b><a href="https://jftrabago.github.io/" target="_blank">Julius Fergy RABAGO</a>&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr>
-        <!-- <tr><td colspan="2" align="left"><b><a href="https://sites.google.com/site/koyasakakibara/home" target="_blank">Koya SAKAKIBARA</a>&nbsp;&nbsp;(Kanazawa University, JP)</b></td></tr> -->
-      </table>
+      The Kanazawa University–Czech Technical University in Prague/Czech Academy of Sciences
+      (KU-CTU/CAS) International Laboratory Workshop, entitled
+      “Mathematical Modeling and Simulation: Interfaces, Fluids, and Structures,”
+      will be held on January 20, 2027 at Kanazawa University, Japan.
+      The workshop aims to provide a forum for researchers to present and discuss recent
+      developments in mathematical modeling, numerical analysis, and scientific computing,
+      with a particular focus on problems involving interfaces, fluid flows, and structures.
+      Through a series of research presentations, the workshop will encourage the exchange
+      of ideas and promote academic interaction and collaboration among researchers from
+      the participating institutions.
     </p>
-  </div>
-  
+  </section>
 
+  <section id="speakers">
+    <h2>Speakers</h2>
+    <ul>
+      <li>Michal BENEŠ&nbsp;&nbsp;(Czech Technical University in Prague, CZ)</li>
+      <li>Giulio GIUSTERI&nbsp;&nbsp;(Università degli Studi di Padova, IT)</li>
+      <li>Takashi NAKAZAWA&nbsp;&nbsp;(Kanazawa University, JP)</li>
+      <li>Hirofumi NOTSU&nbsp;&nbsp;(Kanazawa University, JP)</li>
+      <li>Julius Fergy RABAGO&nbsp;&nbsp;(Kanazawa University, JP)</li>
+      <li>Kentaro TAKI&nbsp;&nbsp;(Kanazawa University, JP)</li>
+    </ul>
+  </section>
 
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- SPONSORS -->
-  <div class="myDesign-container" id="sponsors" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Sponsors</b></h1>
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <table class="schedule">
+      <tr>
+        <th class="schedule">Time</th>
+        <th class="schedule">Presentation / Speaker</th>
+      </tr>
+      <tr>
+        <td class="schedule">12:50–13:10</td>
+        <td class="schedule">Presentation — Michal BENEŠ</td>
+      </tr>
+      <tr>
+        <td class="schedule">13:10–13:30</td>
+        <td class="schedule">Presentation — Kentaro TAKI</td>
+      </tr>
+      <tr>
+        <td class="schedule">13:30–13:50</td>
+        <td class="schedule">Presentation — Giulio GIUSTERI</td>
+      </tr>
+      <tr class="break">
+        <td class="schedule">13:50–14:00</td>
+        <td class="schedule">Break</td>
+      </tr>
+      <tr>
+        <td class="schedule">14:00–14:20</td>
+        <td class="schedule">Presentation — Hirofumi NOTSU</td>
+      </tr>
+      <tr>
+        <td class="schedule">14:20–14:40</td>
+        <td class="schedule">Presentation — Julius Fergy RABAGO</td>
+      </tr>
+      <tr>
+        <td class="schedule">14:40–15:00</td>
+        <td class="schedule">Presentation — Takashi NAKAZAWA</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="abstracts">
+    <h2>Program &amp; Abstracts</h2>
+    <p>To be announced.</p>
+  </section>
+
+  <section id="venue">
+    <h2>Date &amp; Venue</h2>
+    <strong>Date:</strong> January 20 (Wednesday), 2027<br>
+    <strong>Venue:</strong> WPI Nano Life Science Institute, Kanazawa University<br>
+    <strong>Address:</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=WPI%20Nano%20Life%20Science%20Institute%2C%20Kanazawa%20University" target="_blank" rel="noopener">Kakuma-machi, Kanazawa, Ishikawa 920-1192, Japan</a>
+    </p>
+    <iframe class="directions"
+      src="https://www.google.com/maps?q=WPI%20Nano%20Life%20Science%20Institute%2C%20Kanazawa%20University&amp;output=embed"
+      title="Map — WPI Nano Life Science Institute, Kanazawa University"
+      loading="lazy"></iframe>
+  </section>
+
+  <section id="organizingcommittee">
+    <h2>Organizers</h2>
+    <ul>
+      <li><a href="https://geraldine.fjfi.cvut.cz/~benes/mb_home.html">Michal BENEŠ</a>&nbsp;&nbsp;(Czech Technical University in Prague, CZ)</li>
+      <li><a href="https://sites.google.com/site/masatowebe/">Masato KIMURA</a>&nbsp;&nbsp;(Kanazawa University, JP)</li>
+      <li><a href="https://scheme.hn/">Hirofumi NOTSU</a>&nbsp;&nbsp;(Kanazawa University, JP)</li>
+      <li><a href="https://jftrabago.github.io/">Julius Fergy RABAGO</a>&nbsp;&nbsp;(Kanazawa University, JP)</li>
+    </ul>
+  </section>
+
+  <section id="sponsors">
+    <h2>Sponsorship / Acknowledgment</h2>
+    <table class="sponsors">
+        <tr>
+            <td class="sponsor">
+                <a href="https://www.kanazawa-u.ac.jp/en/">
+                    <img src="assets/ku.png" alt="Kanazawa University">
+                </a>
+            </td>
+            <td class="sponsor">
+                <a href="https://mirs.w3.kanazawa-u.ac.jp/index.html">
+                    <img src="assets/mirs.png" alt="MIRS">
+                </a>
+            </td>
+            <td class="sponsor">
+                <a href="https://j-peaks.w3.kanazawa-u.ac.jp">
+                    <img src="assets/jpeaks.jpg" alt="JPEAKS">
+                </a>
+            </td>
+            <td class="sponsor">
+                <a href=" https://eutenkai.w3.kanazawa-u.ac.jp">
+                    <img src="assets/jsps_inter.png" alt="JSPS">
+                </a>
+            </td>
+        </tr>
+    </table>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
     <p>
-	  <a href="https://www.kanazawa-u.ac.jp/en/"><img src="assets/ku.png" alt="KU" style="width: 30%"></a>
-      <a href="https://mirs.w3.kanazawa-u.ac.jp/index.html"><img src="assets/mirs.png" alt="MIRS" style="width: 30%"></a><br><br>
-	  <a href=" https://eutenkai.w3.kanazawa-u.ac.jp"><img src="assets/jsps_inter.png" alt="JSPS" style="width: 30%"></a>
-	  <a href="https://j-peaks.w3.kanazawa-u.ac.jp"><img src="assets/jpeaks.jpg" alt="JPEAKS" style="width: 30%"></a>
-	</p>
-  </div>
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  
-  
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  <!-- Contact -->
-  <div class="myDesign-container" id="contact" style="margin-top:20px">
-    <h1 class="myDesign-text-myColor"><b>Contact</b></h1>
-    <!-- <hr style="width:50px;border:5px solid red" class="myDesign-round"> -->
-    <p>If you have any questions or requests, send an e-mail to notsu[at]se.kanazawa-u.ac.jp.</p>
-  </div>
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= -->
-  <!-- ================================================================================= --> 
-  
-  
+      If you have any questions or requests, send an e-mail to
+      notsu[at]se.kanazawa-u.ac.jp.
+    </p>
+  </section>
 
- 
-  
-<!-- End page content -->
-</div>
-
-
-
-
-
-
-
-
-<!-- MAIN.CSS Container -->
-<div class="myDesign-light-grey myDesign-container myDesign-padding-32" style="margin-top:20px;padding-right:58px"><p class="myDesign-right">&copy; <a href="#" title="MAIN.CSS" target="_blank" class="myDesign-hover-opacity">KU-CTU/CAS International Laboratory Workshop Organizers</a></p></div>
-
-<script>
-// Script to open and close sidebar
-function myDesign_open() {
-  document.getElementById("mySidebar").style.display = "block";
-  document.getElementById("myOverlay").style.display = "block";
-}
- 
-function myDesign_close() {
-  document.getElementById("mySidebar").style.display = "none";
-  document.getElementById("myOverlay").style.display = "none";
-}
-
-// Modal Image Gallery
-function onClick(element) {
-  document.getElementById("img01").src = element.src;
-  document.getElementById("modal01").style.display = "block";
-  var captionText = document.getElementById("caption");
-  captionText.innerHTML = element.alt;
-}
-</script>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<script>
-async function saveScheduleAsPDF() {
-  const { jsPDF } = window.jspdf;
-  const schedule = document.getElementById("schedule");
-
-  // Capture the schedule content as a canvas
-  const canvas = await html2canvas(schedule, {
-    scale: 2,
-    useCORS: true
-  });
-
-  const pdf = new jsPDF('p', 'mm', 'a4');
-  const pageWidth = 210;  // A4 width in mm
-  const pageHeight = 297; // A4 height in mm
-
-  // Convert canvas size to mm scale for PDF
-  const canvasWidth = canvas.width;
-  const canvasHeight = canvas.height;
-
-  // Calculate scale to fit canvas into A4
-  const scaleX = pageWidth / canvasWidth;
-  const scaleY = pageHeight / canvasHeight;
-  const scale = Math.min(scaleX, scaleY);
-
-  const imgWidth = canvasWidth * scale;
-  const imgHeight = canvasHeight * scale;
-
-  const imgData = canvas.toDataURL('image/png');
-
-  // Center the image if needed
-  const xOffset = (pageWidth - imgWidth) / 2;
-  const yOffset = (pageHeight - imgHeight) / 2;
-
-  pdf.addImage(imgData, 'PNG', xOffset, yOffset, imgWidth, imgHeight);
-  pdf.save("Program.pdf");
-}
-</script>
-
-
-
+  <footer>
+    © KU-CTU/CAS International Laboratory Workshop Organizers
+  </footer>
 
 </body>
 </html>
